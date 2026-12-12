@@ -1,0 +1,5 @@
+name = "jarvis-api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+# Defina a chave com: npx wrangler secret put ANTHROPIC_API_KEY
+# Depois do deploy, limite o acesso: [vars] ALLOWED_ORIGIN = "https://SEU-SITE.netlify.app"
