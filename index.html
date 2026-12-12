@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<meta name="description" content="JARVIS, sua inteligência artificial pessoal.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>JARVIS</title>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="i-mem" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></symbol>
+ <symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+ <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<div class="app">
+<header class="topbar">
+  <button class="brand" data-go="home" aria-label="JARVIS, início">JARVIS<span>.</span></button>
+  <div class="top-r">
+    <span class="net" id="net"><i></i><b id="net-t">Online</b></span>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page active" id="p-home">
+  <div class="hero">
+    <div class="orb" id="orb" data-state="idle" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="state" id="orb-label">Em repouso</p>
+    <h1 id="greet">Olá.</h1>
+    <p class="muted" id="today"></p>
+  </div>
+  <div class="stats">
+    <div><b id="s-conv">0</b><small>conversas</small></div>
+    <div><b id="s-mem">0</b><small>lembranças</small></div>
+    <div><b id="s-task">0</b><small>tarefas abertas</small></div>
+  </div>
+  <div class="grid">
+    <button class="card" data-go="chat"><svg class="i"><use href="#i-chat"/></svg><b>Conversar</b><small>Chat com o JARVIS</small></button>
+    <button class="card" data-go="memory"><svg class="i"><use href="#i-mem"/></svg><b>Memória</b><small>O que ele lembra</small></button>
+    <button class="card" data-go="tools"><svg class="i"><use href="#i-tools"/></svg><b>Ferramentas</b><small>Tarefas e notas</small></button>
+    <button class="card" data-go="settings"><svg class="i"><use href="#i-set"/></svg><b>Configurações</b><small>Nome, IA, dados</small></button>
+  </div>
+  <div class="panel">
+    <div class="row"><span>Interface</span><b>Carregada</b></div>
+    <div class="row"><span>Armazenamento local</span><b id="h-store">Ativo</b></div>
+    <div class="row"><span>Conexão com a internet</span><b id="h-net">—</b></div>
+    <div class="row"><span>Inteligência artificial</span><b id="h-ai">—</b></div>
+  </div>
+</section>
+
+<section class="page" id="p-chat">
+  <div class="chat-head">
+    <h2 id="conv-title">Nova conversa</h2>
+    <div>
+      <button class="chip" id="conv-toggle">Histórico</button>
+      <button class="chip" id="conv-new">Nova</button>
+    </div>
+  </div>
+  <div class="sheet" id="conv-panel" hidden>
+    <input id="conv-search" type="search" placeholder="Buscar conversas e mensagens" aria-label="Buscar conversas">
+    <div id="conv-list"></div>
+    <div class="sheet-actions">
+      <button class="chip" id="conv-rename">Renomear atual</button>
+      <button class="chip danger" id="conv-del">Excluir atual</button>
+    </div>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form class="composer" id="chat-form">
+    <label class="sr" for="chat-in">Mensagem</label>
+    <input id="chat-in" autocomplete="off" enterkeyhint="send" placeholder="Escreva para o JARVIS">
+    <button class="send" aria-label="Enviar"><svg class="i"><use href="#i-up"/></svg></button>
+  </form>
+</section>
+
+<section class="page" id="p-memory">
+  <div class="title"><h2>Memória</h2><p class="muted">Só o que você autorizar. Fica neste aparelho.</p></div>
+  <form class="panel form" id="mem-form">
+    <label class="sr" for="mem-in">Nova lembrança</label>
+    <textarea id="mem-in" rows="2" placeholder="Ex.: Prefiro respostas curtas." required></textarea>
+    <div class="inline">
+      <select id="mem-cat" aria-label="Categoria">
+        <option>Pessoal</option><option>Preferências</option><option>Projetos</option>
+        <option>Objetivos</option><option>Importante</option>
+      </select>
+      <button class="primary">Guardar</button>
+    </div>
+  </form>
+  <div class="inline">
+    <input id="mem-q" type="search" placeholder="Buscar" aria-label="Buscar na memória">
+    <select id="mem-f" aria-label="Filtrar"><option value="">Todas</option></select>
+  </div>
+  <div id="mem-list" class="list"></div>
+</section>
+
+<section class="page" id="p-tools">
+  <div class="title"><h2>Ferramentas</h2><p class="muted">Funcionam sem internet.</p></div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="tasks">Tarefas</button>
+    <button class="tab" data-tab="notes">Notas</button>
+  </div>
+  <div class="tabpane on" id="t-tasks">
+    <form class="inline" id="task-form"><input id="task-in" placeholder="Nova tarefa" required aria-label="Nova tarefa"><button class="primary">Adicionar</button></form>
+    <div id="task-list" class="list"></div>
+  </div>
+  <div class="tabpane" id="t-notes">
+    <form class="form" id="note-form"><textarea id="note-in" rows="3" placeholder="Escreva uma nota" required aria-label="Nova nota"></textarea><button class="primary">Salvar nota</button></form>
+    <div id="note-list" class="list"></div>
+  </div>
+</section>
+
+<section class="page" id="p-settings">
+  <div class="title"><h2>Configurações</h2></div>
+  <div class="panel">
+    <label class="row" for="s-name"><span>Seu nome</span><input id="s-name" maxlength="24" autocomplete="given-name"></label>
+    <label class="row" for="s-tone"><span>Personalidade</span><select id="s-tone"><option value="equilibrada">Equilibrada</option><option value="direta">Direta</option><option value="detalhada">Detalhada</option><option value="formal">Formal</option></select></label>
+    <label class="row" for="s-mem-on"><span>Usar memória nas respostas</span><input id="s-mem-on" class="switch" type="checkbox" role="switch"></label>
+    <label class="row" for="s-motion"><span>Reduzir animações</span><input id="s-motion" class="switch" type="checkbox" role="switch"></label>
+    <label class="row col" for="s-api"><span>Endereço da API do JARVIS</span><input id="s-api" type="url" placeholder="https://seu-backend/api/chat" autocomplete="off"></label>
+    <div class="row"><span>Conexão</span><b id="s-conn">—</b></div>
+    <div class="row"><span>Lembranças</span><b id="s-memn">0</b><button class="chip danger" id="s-memclr">Apagar</button></div>
+    <div class="row"><span>Histórico</span><b id="s-hisn">0</b><button class="chip danger" id="s-hisclr">Apagar</button></div>
+    <div class="row"><span>Versão</span><b>1.2.0</b></div>
+  </div>
+  <button class="ghost wide" id="s-export">Exportar meus dados</button>
+  <button class="danger wide" id="s-clear">Apagar todos os dados</button>
+</section>
+
+</main>
+
+<nav class="bottom" aria-label="Principal">
+  <button class="nav on" data-go="home" aria-label="Início"><svg class="i"><use href="#i-home"/></svg><small>Início</small></button>
+  <button class="nav" data-go="chat"><svg class="i"><use href="#i-chat"/></svg><small>Chat</small></button>
+  <button class="nav" data-go="memory"><svg class="i"><use href="#i-mem"/></svg><small>Memória</small></button>
+  <button class="nav" data-go="tools"><svg class="i"><use href="#i-tools"/></svg><small>Ferramentas</small></button>
+  <button class="nav" data-go="settings"><svg class="i"><use href="#i-set"/></svg><small>Ajustes</small></button>
+</nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
